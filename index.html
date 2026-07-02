@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Moro Community</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-blue-glow: #00d4ff80;
+            --neon-dark: #0a0e1a;
+            --neon-card: #111827;
+            --neon-border: #1e3a5f;
+            --neon-text: #e2e8f0;
+            --neon-muted: #94a3b8;
+            --whatsapp: #25D366;
+            --discord: #5865F2;
+            --tiktok: #ff0050;
+            --instagram: #E4405F;
+            --youtube: #FF0000;
+            --donasi: #fbbf24;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--neon-dark);
+            color: var(--neon-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--neon-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 10px;
+            box-shadow: 0 0 20px var(--neon-blue-glow);
+        }
+
+        /* ===== PARTICLE BACKGROUND ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--neon-border);
+            padding: 0.7rem 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 0 0 30px var(--neon-blue-glow);
+        }
+        .logo span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 40px var(--neon-blue-glow);
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px 4px;
+            background: transparent;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2.5px;
+            background: var(--neon-blue);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--neon-blue-glow);
+            transition: 0.3s;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100vh;
+            background: rgba(10, 14, 26, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--neon-border);
+            padding: 2rem 1.8rem;
+            transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu .close-btn {
+            background: none;
+            border: none;
+            font-size: 2.4rem;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--neon-blue);
+            text-shadow: 0 0 30px var(--neon-blue-glow);
+            margin-bottom: 2.5rem;
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .mobile-menu nav a {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--neon-text);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            padding-bottom: 0.7rem;
+            transition: 0.2s;
+        }
+        .mobile-menu nav a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px var(--neon-blue-glow);
+            border-bottom-color: var(--neon-blue);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .menu-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 1.5rem 4rem;
+            background: radial-gradient(ellipse at 50% 30%, #0a1628, #060a14 70%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.8rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: #fff;
+            background: radial-gradient(circle at 30% 30%, #0a1a3a, #060a14);
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 60px var(--neon-blue-glow), inset 0 0 60px rgba(0, 212, 255, 0.05);
+            text-shadow: 0 0 40px var(--neon-blue-glow);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 40px var(--neon-blue-glow), inset 0 0 40px rgba(0, 212, 255, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 80px var(--neon-blue-glow), inset 0 0 60px rgba(0, 212, 255, 0.1);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.6rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: #fff;
+            text-shadow: 0 0 60px rgba(0, 212, 255, 0.15);
+        }
+        .hero h1 span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 60px var(--neon-blue-glow);
+        }
+
+        .hero .sub {
+            color: var(--neon-muted);
+            margin: 1rem 0 2rem;
+            font-size: 1.2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Buttons */
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: transparent;
+            color: var(--neon-blue);
+            font-weight: 700;
+            padding: 0.9rem 2.8rem;
+            border-radius: 60px;
+            border: 2px solid var(--neon-blue);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--neon-blue);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            color: var(--neon-dark);
+            box-shadow: 0 0 60px var(--neon-blue-glow);
+            border-color: var(--neon-blue);
+        }
+
+        .btn-primary:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn-primary.wa {
+            border-color: var(--whatsapp);
+            color: var(--whatsapp);
+        }
+        .btn-primary.wa::before {
+            background: var(--whatsapp);
+        }
+        .btn-primary.wa:hover {
+            color: #fff;
+            box-shadow: 0 0 60px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--neon-text);
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            border: 1px solid var(--neon-border);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            box-shadow: 0 0 30px var(--neon-blue-glow);
+            transform: translateY(-2px);
+        }
+
+        /* Community Link WA */
+        .community-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 212, 255, 0.08);
+        }
+
+        .community-label {
+            color: var(--neon-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .community-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s ease;
+            color: var(--whatsapp);
+            background: rgba(37, 211, 102, 0.08);
+            border: 1px solid rgba(37, 211, 102, 0.15);
+        }
+
+        .community-link i {
+            font-size: 1.1rem;
+        }
+
+        .community-link:hover {
+            background: rgba(37, 211, 102, 0.15);
+            box-shadow: 0 0 40px rgba(37, 211, 102, 0.2);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* ===== CURVE DIVIDER ===== */
+        .curve-divider {
+            margin-top: -2px;
+            background: var(--neon-dark);
+            line-height: 0;
+            position: relative;
+            z-index: 3;
+        }
+        .curve-divider svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* ===== SECTION ===== */
+        section {
+            padding: 5rem 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 56px;
+            height: 4px;
+            background: var(--neon-blue);
+            margin-top: 0.6rem;
+            border-radius: 6px;
+            box-shadow: 0 0 30px var(--neon-blue-glow);
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--neon-dark);
+            border-top: 1px solid rgba(0, 212, 255, 0.05);
+        }
+        .about .container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .about p {
+            max-width: 640px;
+            font-size: 1.1rem;
+            color: var(--neon-muted);
+        }
+
+        /* ===== SLIDER DIVISI ===== */
+        .slider-section {
+            background: #080c18;
+            border-top: 1px solid rgba(0, 212, 255, 0.05);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.05);
+        }
+
+        .slider-wrapper {
+            position: relative;
+            overflow: hidden;
+            margin: 2rem 0 1.5rem;
+            border-radius: 28px;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            aspect-ratio: 16/9;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+            height: 100%;
+        }
+
+        .slide-card {
+            flex: 0 0 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 2.5rem 2rem;
+            position: relative;
+            border-radius: 28px;
+            background-size: cover;
+            background-position: center;
+            background-color: #0a0e1a;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .slide-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            background: linear-gradient(0deg, rgba(10, 14, 26, 0.85) 0%, rgba(10, 14, 26, 0.2) 60%, transparent 100%);
+            z-index: 1;
+        }
+
+        .slide-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), transparent 50%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .slide-card:hover {
+            transform: scale(1.01);
+        }
+
+        .slide-card .glow-line {
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+            box-shadow: 0 0 40px var(--neon-blue-glow);
+            opacity: 0.4;
+            z-index: 2;
+        }
+
+        .slide-card .slide-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            opacity: 0.5;
+            letter-spacing: 2px;
+            z-index: 2;
+        }
+
+        .slide-card .wa-badge-slide {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.8rem;
+            z-index: 2;
+            background: rgba(37, 211, 102, 0.9);
+            color: #fff;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .slide-card h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+        .slide-card p {
+            max-width: 450px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-card .badge-slide {
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .slide-card .detail-desc {
+            position: relative;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            max-width: 500px;
+            margin-top: 0.2rem;
+            line-height: 1.5;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-card .click-hint {
+            position: relative;
+            z-index: 2;
+            margin-top: 0.8rem;
+            color: var(--whatsapp);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* slider controls */
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .slider-btn {
+            background: rgba(0, 212, 255, 0.06);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-blue);
+            backdrop-filter: blur(10px);
+        }
+        .slider-btn:hover {
+            background: rgba(0, 212, 255, 0.15);
+            box-shadow: 0 0 40px var(--neon-blue-glow);
+            border-color: var(--neon-blue);
+            transform: scale(1.05);
+        }
+
+        .dots {
+            display: flex;
+            gap: 10px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            padding: 0;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+        .dot.active {
+            background: var(--neon-blue);
+            width: 36px;
+            box-shadow: 0 0 30px var(--neon-blue-glow);
+            border-color: var(--neon-blue);
+        }
+
+        /* ===== TAB ANIMASI ===== */
+        .tab-container {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid var(--neon-border);
+            background: transparent;
+            color: var(--neon-muted);
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .tab-btn.active {
+            background: var(--neon-blue);
+            color: var(--neon-dark);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 30px var(--neon-blue-glow);
+        }
+
+        /* ===== DISCORD ===== */
+        .discord-section {
+            background: var(--neon-dark);
+            border-top: 1px solid rgba(0, 212, 255, 0.05);
+        }
+
+        .discord-card {
+            background: rgba(88, 101, 242, 0.1);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 600px;
+            text-align: center;
+            transition: 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .discord-card:hover {
+            box-shadow: 0 0 60px rgba(88, 101, 242, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .discord-card .discord-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--discord);
+        }
+
+        .discord-card h3 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .discord-card p {
+            color: var(--neon-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-discord {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--discord);
+            color: #fff;
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-discord:hover {
+            background: #4752c4;
+            box-shadow: 0 0 40px rgba(88, 101, 242, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* ===== COMMENT ===== */
+        .comment-section {
+            background: var(--neon-dark);
+            border-top: 1px solid rgba(0, 212, 255, 0.05);
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            max-width: 540px;
+            margin-top: 1.5rem;
+        }
+
+        .comment-form input,
+        .comment-form textarea {
+            padding: 1rem 1.4rem;
+            border: 1px solid rgba(0, 212, 255, 0.12);
+            border-radius: 16px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--neon-text);
+            transition: 0.3s ease;
+            font-family: inherit;
+        }
+        .comment-form input::placeholder,
+        .comment-form textarea::placeholder {
+            color: var(--neon-muted);
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.06);
+        }
+        .comment-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .comment-list {
+            margin-top: 2.5rem;
+            max-width: 620px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comment-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1.2rem 1.6rem;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 212, 255, 0.06);
+            border-left: 4px solid var(--neon-blue);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .comment-item strong {
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+        .comment-item .time {
+            font-size: 0.75rem;
+            color: var(--neon-muted);
+            margin-left: 0.8rem;
+            opacity: 0.6;
+        }
+        .comment-item p {
+            margin-top: 0.3rem;
+            color: var(--neon-text);
+        }
+
+        /* ===== SOCIAL MEDIA ===== */
+        .social-section {
+            background: #080c18;
+            border-top: 1px solid rgba(0, 212, 255, 0.05);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.05);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-card {
+            background: var(--neon-card);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid var(--neon-border);
+            transition: 0.4s ease;
+            text-decoration: none;
+            color: var(--neon-text);
+        }
+
+        .social-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .social-card .social-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .social-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .social-card .social-username {
+            color: var(--neon-muted);
+            font-size: 0.85rem;
+        }
+
+        .social-card.tiktok:hover {
+            border-color: var(--tiktok);
+            box-shadow: 0 20px 60px rgba(255, 0, 80, 0.15);
+        }
+        .social-card.tiktok .social-icon {
+            color: var(--tiktok);
+        }
+
+        .social-card.instagram:hover {
+            border-color: var(--instagram);
+            box-shadow: 0 20px 60px rgba(228, 64, 95, 0.15);
+        }
+        .social-card.instagram .social-icon {
+            color: var(--instagram);
+        }
+
+        .social-card.youtube:hover {
+            border-color: var(--youtube);
+            box-shadow: 0 20px 60px rgba(255, 0, 0, 0.15);
+        }
+        .social-card.youtube .social-icon {
+            color: var(--youtube);
+        }
+
+        .social-card.discord-social:hover {
+            border-color: var(--discord);
+            box-shadow: 0 20px 60px rgba(88, 101, 242, 0.15);
+        }
+        .social-card.discord-social .social-icon {
+            color: var(--discord);
+        }
+
+        .social-card.whatsapp-social:hover {
+            border-color: var(--whatsapp);
+            box-shadow: 0 20px 60px rgba(37, 211, 102, 0.15);
+        }
+        .social-card.whatsapp-social .social-icon {
+            color: var(--whatsapp);
+        }
+
+        /* ===== DONASI ===== */
+        .donasi-section {
+            background: var(--neon-dark);
+            border-top: 1px solid rgba(0, 212, 255, 0.05);
+        }
+
+        .donasi-card {
+            background: rgba(251, 191, 36, 0.05);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 600px;
+            text-align: center;
+            transition: 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .donasi-card:hover {
+            box-shadow: 0 0 60px rgba(251, 191, 36, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .donasi-card .donasi-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--donasi);
+        }
+
+        .donasi-card h3 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .donasi-card p {
+            color: var(--neon-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .donasi-methods {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-donasi {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s ease;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            color: var(--donasi);
+            background: rgba(251, 191, 36, 0.05);
+        }
+
+        .btn-donasi:hover {
+            background: rgba(251, 191, 36, 0.15);
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.2);
+            transform: scale(1.05);
+        }
+
+        .btn-donasi.ovo {
+            border-color: rgba(0, 160, 235, 0.3);
+            color: #00a0eb;
+        }
+        .btn-donasi.ovo:hover {
+            background: rgba(0, 160, 235, 0.15);
+            box-shadow: 0 0 40px rgba(0, 160, 235, 0.2);
+        }
+
+        .btn-donasi.gopay {
+            border-color: rgba(0, 180, 255, 0.3);
+            color: #00b4ff;
+        }
+        .btn-donasi.gopay:hover {
+            background: rgba(0, 180, 255, 0.15);
+            box-shadow: 0 0 40px rgba(0, 180, 255, 0.2);
+        }
+
+        .btn-donasi.saweria {
+            border-color: rgba(255, 90, 120, 0.3);
+            color: #ff5a78;
+        }
+        .btn-donasi.saweria:hover {
+            background: rgba(255, 90, 120, 0.15);
+            box-shadow: 0 0 40px rgba(255, 90, 120, 0.2);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #060a14;
+            border-top: 1px solid rgba(0, 212, 255, 0.05);
+            padding: 3rem 0 2rem;
+        }
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.8rem;
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.1);
+        }
+        .footer-logo span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 40px var(--neon-blue-glow);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .footer-links a {
+            color: var(--neon-muted);
+            transition: 0.3s ease;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px var(--neon-blue-glow);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .footer-social a {
+            color: var(--neon-muted);
+            transition: 0.3s ease;
+        }
+        .footer-social a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 30px var(--neon-blue-glow);
+            transform: translateY(-3px);
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            opacity: 0.4;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 4.8rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hamburger {
+                display: none;
+            }
+            .mobile-menu {
+                display: none;
+            }
+            .menu-overlay {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .desktop-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .hero-logo {
+                width: 90px;
+                height: 90px;
+                font-size: 3.2rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+            .slide-card h3 {
+                font-size: 1.6rem;
+            }
+            .slide-card {
+                padding: 1.5rem;
+            }
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .discord-card,
+            .donasi-card {
+                padding: 1.5rem;
+            }
+            .tab-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
+            }
+            .community-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .community-link {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+            .donasi-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-donasi {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+        }
+
+        /* ===== SCROLL ANIMATION ===== */
+        .fade-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::selection {
+            background: var(--neon-blue);
+            color: var(--neon-dark);
+        }
+
+        .loading-text {
+            text-align: center;
+            padding: 2rem;
+            color: var(--neon-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PARTICLE CANVAS ===== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">Moro<span>.</span></div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Buka menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-btn" id="closeMenuBtn">&times;</button>
+        <nav>
+            <a href="#about">Tentang</a>
+            <a href="#slider">Divisi</a>
+            <a href="#discord">Discord</a>
+            <a href="#comments">Komentar</a>
+            <a href="#social">Media Sosial</a>
+            <a href="#donasi">Donasi</a>
+            <a href="#footer">Kontak</a>
+        </nav>
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-logo">M</div>
+            <h1>Moro <span>Community</span></h1>
+            <p class="sub">Bangun masa depan bersama — di mana ide bertemu eksekusi.</p>
+            
+            <div class="hero-buttons">
+                <a href="https://chat.whatsapp.com/HMokhmwPdq9BlxQPiDcxlJ" target="_blank" class="btn-primary wa">
+                    <i class="fab fa-whatsapp"></i> Join Community
+                </a>
+                <a href="#slider" class="btn-secondary">
+                    <i class="fas fa-rocket"></i> Lihat Divisi
+                </a>
+            </div>
+            
+            <div class="community-links">
+                <span class="community-label"><i class="fas fa-users"></i> Komunitas WhatsApp:</span>
+                <a href="https://chat.whatsapp.com/HMokhmwPdq9BlxQPiDcxlJ" target="_blank" class="community-link">
+                    <i class="fab fa-whatsapp"></i> Gabung Grup WA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CURVE DIVIDER ===== -->
+    <div class="curve-divider">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,40 C480,120 960,0 1440,40 L1440,80 L0,80 Z" fill="#0a0e1a"/>
+        </svg>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="container fade-scroll">
+            <h2 class="section-title">Apa Itu Moro Community?</h2>
+            <p>MORO COMMUNITY adalah komunitas yang berfokus pada dunia gaming, kreativitas, dan kebersamaan. Kami menjadi wadah bagi para pemain untuk belajar, berkarya, berkompetisi, serta membangun persahabatan dalam lingkungan yang positif, aktif, dan saling menghargai. Bersama, kami tumbuh, berinovasi, dan menciptakan pengalaman bermain yang menyenangkan bagi seluruh anggota.
+
+
+Bermain bukan untuk menang tapi untuk mencari makna</p>
+            <p style="margin-top: -0.2rem;">Dari pengembangan , desain, hingga kecerdasan  — semua berawal dari kerja keras.</p>
+            <a href="#slider" class="btn-primary" style="margin-top: 0.5rem; align-self: flex-start;">Lihat Divisi</a>
+        </div>
+    </section>
+
+    <!-- ===== SLIDER DIVISI ===== -->
+    <section class="slider-section" id="slider">
+        <div class="container fade-scroll">
+            <h2 class="section-title">Divisi Kami</h2>
+
+            <div class="tab-container" id="tabContainer">
+                <button class="tab-btn active" data-tab="all">Semua</button>
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slider-track" id="sliderTrack"></div>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn" id="prevSlide">‹</button>
+                <div class="dots" id="dotsContainer"></div>
+                <button class="slider-btn" id="nextSlide">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DISCORD ===== -->
+    <section class="discord-section" id="discord">
+        <div class="container fade-scroll">
+            <h2 class="section-title">Server Discord</h2>
+            <div class="discord-card">
+                <div class="discord-icon"><i class="fab fa-discord"></i></div>
+                <h3>Moro Community Discord</h3>
+                <p>Bergabunglah dengan server Discord kami untuk diskusi, kolaborasi, dan networking dengan anggota lainnya.</p>
+                <a href="https://discord.gg/wXjXPCh58k" target="_blank" class="btn-discord">
+                    <i class="fab fa-discord"></i> Gabung Server Discord
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COMMENT ===== -->
+    <section class="comment-section" id="comments">
+        <div class="container fade-scroll">
+            <h2 class="section-title">Komentar</h2>
+            <div class="comment-form">
+                <input type="text" id="commentName" placeholder="Nama" />
+                <textarea id="commentText" placeholder="Tulis komentar..." rows="3"></textarea>
+                <button class="btn-primary" id="submitComment">Kirim Komentar</button>
+            </div>
+            <div class="comment-list" id="commentList">
+                <div class="loading-text">Memuat komentar...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOCIAL MEDIA ===== -->
+    <section class="social-section" id="social">
+        <div class="container fade-scroll">
+            <h2 class="section-title">Ikuti Kami</h2>
+            <div class="social-grid">
+                <a href="#" target="_blank" class="social-card tiktok">
+                    <span class="social-icon"><i class="fab fa-tiktok"></i></span>
+                    <h4>TikTok</h4>
+                    <span class="social-username">@moro_o</span>
+                </a>
+                <a href="#" target="_blank" class="social-card instagram">
+                    <span class="social-icon"><i class="fab fa-instagram"></i></span>
+                    <h4>Instagram</h4>
+                    <span class="social-username">@moro_oid</span>
+                </a>
+                <a href="#" target="_blank" class="social-card youtube">
+                    <span class="social-icon"><i class="fab fa-youtube"></i></span>
+                    <h4>YouTube</h4>
+                    <span class="social-username">Moro Community</span>
+                </a>
+                <a href="#" target="_blank" class="social-card discord-social">
+                    <span class="social-icon"><i class="fab fa-discord"></i></span>
+                    <h4>Discord</h4>
+                    <span class="social-username">Join Server</span>
+                </a>
+                <a href="#" target="_blank" class="social-card whatsapp-social">
+                    <span class="social-icon"><i class="fab fa-whatsapp"></i></span>
+                    <h4>WhatsApp</h4>
+                    <span class="social-username">Grup Komunitas</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DONASI ===== -->
+    <section class="donasi-section" id="donasi">
+        <div class="container fade-scroll">
+            <h2 class="section-title">Support Kami</h2>
+            <div class="donasi-card">
+                <div class="donasi-icon"><i class="fas fa-heart"></i></div>
+                <h3>Donasi untuk Moro Community</h3>
+                <p>Dukungan Anda membantu kami terus berkembang dan menciptakan dampak yang lebih besar.</p>
+                <div class="donasi-methods">
+                    <a href="#" target="_blank" class="btn-donasi ovo">
+                        <i class="fas fa-mobile-alt"></i> Dana
+                    </a>
+                    <a href="#" target="_blank" class="btn-donasi gopay">
+                        <i class="fas fa-mobile-alt"></i> GoPay
+                    </a>
+                    <a href="#" target="_blank" class="btn-donasi saweria">
+                        <i class="fas fa-coffee"></i> Saweria
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-logo">Moro<span>.</span></div>
+            <div class="footer-links">
+                <a href="#about">Tentang</a>
+                <a href="#slider">Divisi</a>
+                <a href="#discord">Discord</a>
+                <a href="#comments">Komentar</a>
+                <a href="#social">Media Sosial</a>
+                <a href="#donasi">Donasi</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="#" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="footer-copy">&copy; 2026 Moro Community. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            "use strict";
+
+            const API_URL = 'http://localhost:3000/api/comments';
+
+            // ===== PARTICLES =====
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouseX = 0,
+                mouseY = 0;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = document.documentElement.scrollHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    const dx = mouseX - this.x,
+                        dy = mouseY - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        const force = (150 - dist) / 150;
+                        this.x -= dx * force * 0.02;
+                        this.y -= dy * force * 0.02;
+                    }
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(0, 212, 255, ${this.opacity})`;
+                    ctx.fill();
+                    ctx.shadowBlur = 20;
+                    ctx.shadowColor = 'rgba(0, 212, 255, 0.3)';
+                }
+            }
+
+            for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update();
+                    p.draw(); });
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(0, 212, 255, ${0.1 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY + window.scrollY;
+            });
+
+            // ===== MOBILE MENU =====
+            const hamburger = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('menuOverlay');
+            const closeBtn = document.getElementById('closeMenuBtn');
+
+            function openMenu() {
+                mobileMenu.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            hamburger.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', closeMenu);
+
+            // ===== DATA DIVISI =====
+            const divisions = [{
+                id: 1,
+                name: 'Minecraft',
+                desc: '',
+                detail: 'Petualangan Seru Di Dunia Terbuka.',
+                image: 'https://files.catbox.moe/u8qogz.jpg',
+                waLink: 'https://chat.whatsapp.com/F81nIIQxFuaGSVcrDJhC9B'
+            }, {
+                id: 2,
+                name: 'Mini World',
+                desc: 'Bangun Solidaritas Dan Kreativitas.',
+                detail: 'Divisi pengembangan membangun solusi teknologi yang scalable dan robust.',
+                image: 'https://files.catbox.moe/472m7w.jpg',
+                waLink: 'https://chat.whatsapp.com/C8WVrwmBSQW4d5pvQPb8rC'
+            }, {
+                id: 3,
+                name: 'Roblox',
+                desc: '',
+                detail: 'Bermain Bersama Teman',
+                image: 'https://files.catbox.moe/ico5m2.jpg',
+                waLink: 'https://chat.whatsapp.com/DmZPkwbekp40qrRYCahvDd'
+            }, {
+                id: 4,
+                name: 'Mobile Legend',
+                desc: '',
+                detail: 'Kalahkan Lawan Dan Jadilah Yang terkuat.',
+                image: 'https://files.catbox.moe/hw1hjq.jpg',
+                waLink: 'https://chat.whatsapp.com/BTTDniZa5zi5q7TKxH8Eqi'
+            }, {
+                id: 5,
+                name: 'Clash Of Clans',
+                desc: '',
+                detail: 'Bangun Benteng Dan Perkuat Strategi.',
+                image: 'https://files.catbox.moe/s70utk.jpg',
+                waLink: 'https://chat.whatsapp.com/DmZPkwbekp40qrRYCahvDd'
+            }];
+
+            // ===== SLIDER =====
+            const track = document.getElementById('sliderTrack');
+            const dotsContainer = document.getElementById('dotsContainer');
+            let currentIndex = 0;
+            let filteredDivisions = [...divisions];
+            let slideCount = filteredDivisions.length;
+
+            function renderSlides(data) {
+                track.innerHTML = '';
+                data.forEach((s, index) => {
+                    const card = document.createElement('a');
+                    card.className = 'slide-card';
+                    card.href = s.waLink;
+                    card.target = '_blank';
+                    card.style.backgroundImage = `url(${s.image})`;
+                    card.style.backgroundSize = 'cover';
+                    card.style.backgroundPosition = 'center';
+                    card.innerHTML = `
+                        <div class="slide-number">0${index + 1}</div>
+                        <h3>${s.name}</h3>
+                        <p>${s.desc}</p>
+                        <div class="detail-desc">${s.detail}</div>
+                        <div class="click-hint"><i class="fab fa-whatsapp"></i> Klik untuk gabung grup WhatsApp →</div>
+                        <div class="glow-line"></div>
+                    `;
+                    track.appendChild(card);
+                });
+
+                slideCount = data.length;
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < slideCount; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'dot' + (i === 0 ? ' active' : '');
+                    dot.dataset.index = i;
+                    dot.addEventListener('click', () => goToSlide(i));
+                    dotsContainer.appendChild(dot);
+                }
+                currentIndex = 0;
+                updateSlider();
+            }
+
+            function updateSlider() {
+                if (slideCount === 0) return;
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                document.querySelectorAll('.dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            function goToSlide(index) {
+                if (slideCount === 0) return;
+                if (index < 0) index = slideCount - 1;
+                if (index >= slideCount) index = 0;
+                currentIndex = index;
+                updateSlider();
+            }
+
+            document.getElementById('prevSlide').addEventListener('click', () => goToSlide(currentIndex - 1));
+            document.getElementById('nextSlide').addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            let startX = 0,
+                endX = 0;
+            const wrapper = document.getElementById('sliderWrapper');
+            wrapper.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].screenX; });
+            wrapper.addEventListener('touchend', (e) => {
+                endX = e.changedTouches[0].screenX;
+                const diff = startX - endX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0) goToSlide(currentIndex + 1);
+                    else goToSlide(currentIndex - 1);
+                }
+            });
+
+            // ===== TAB =====
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const category = this.dataset.tab;
+                    filteredDivisions = category === 'all' ? [...divisions] : divisions.filter(d => d
+                        .category === category);
+                    renderSlides(filteredDivisions);
+                });
+            });
+            renderSlides(divisions);
+
+            // ===== COMMENT =====
+            const commentList = document.getElementById('commentList');
+            const nameInput = document.getElementById('commentName');
+            const textInput = document.getElementById('commentText');
+            const submitBtn = document.getElementById('submitComment');
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/[&<>"]/g, function(m) {
+                    if (m === '&') return '&amp;';
+                    if (m === '<') return '&lt;';
+                    if (m === '>') return '&gt;';
+                    if (m === '"') return '&quot;';
+                    return m;
+                });
+            }
+
+            async function loadComments() {
+                try {
+                    const response = await fetch(API_URL);
+                    if (!response.ok) throw new Error('Gagal memuat komentar');
+                    const comments = await response.json();
+                    if (comments.length === 0) {
+                        commentList.innerHTML =
+                            '<div style="color: var(--neon-muted); text-align: center; padding: 1rem;">Belum ada komentar. Jadilah yang pertama!</div>';
+                        return;
+                    }
+                    commentList.innerHTML = comments.map(c =>
+                        `<div class="comment-item"><strong>${escapeHtml(c.name)}</strong><span class="time">${c.time}</span><p>${escapeHtml(c.text)}</p></div>`
+                    ).join('');
+                } catch (error) {
+                    commentList.innerHTML =
+                        '<div style="color: #ff6b6b; text-align: center; padding: 1rem;">Gagal memuat komentar. Pastikan server berjalan.</div>';
+                }
+            }
+
+            async function addComment(name, text) {
+                if (!name.trim() || !text.trim()) {
+                    alert('Nama dan komentar tidak boleh kosong!');
+                    return;
+                }
+                const now = new Date();
+                const timeStr = now.toLocaleString('id-ID', { hour: '2-digit', minute: '2-digit', day: 'numeric',
+                    month: 'short', year: 'numeric' });
+                const commentData = { name: name.trim(), text: text.trim(), time: timeStr };
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(commentData)
+                    });
+                    if (!response.ok) throw new Error('Gagal mengirim komentar');
+                    nameInput.value = '';
+                    textInput.value = '';
+                    await loadComments();
+                } catch (error) {
+                    alert('Gagal mengirim komentar. Pastikan server berjalan.');
+                }
+            }
+
+            submitBtn.addEventListener('click', () => addComment(nameInput.value, textInput.value));
+            textInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault();
+                    submitBtn.click(); }
+            });
+            loadComments();
+
+            // ===== SCROLL ANIMATION =====
+            const fadeElements = document.querySelectorAll('.fade-scroll');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+                }, { threshold: 0.12 });
+                fadeElements.forEach(el => observer.observe(el));
+            } else {
+                fadeElements.forEach(el => el.classList.add('visible'));
+            }
+
+            // ===== SMOOTH SCROLL =====
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const offset = 70;
+                        const top = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                        closeMenu();
+                    }
+                });
+            });
+
+        })();
+    </script>
+</body>
+</html>
